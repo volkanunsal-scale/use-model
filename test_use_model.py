@@ -57,6 +57,14 @@ class ChooseModelTest(unittest.TestCase):
         with self.assertRaisesRegex(use_model.Error, "several"):
             self.choose("5-6")
 
+    def test_plain_model_wins_over_its_variants(self):
+        ids = ["a/gemini-4-flash-lite", "a/gemini-3-flash", "a/gemini-4-flash", "a/gemini-4-flash-image"]
+        self.assertEqual(self.choose("gemini", "flash", ids=ids), "a/gemini-4-flash")
+
+    def test_variants_stay_reachable(self):
+        ids = ["a/gemini-4-flash", "a/gemini-4-flash-lite"]
+        self.assertEqual(self.choose("lite", ids=ids), "a/gemini-4-flash-lite")
+
     def test_nothing_fits(self):
         with self.assertRaisesRegex(use_model.Error, "no model"):
             self.choose("nemotron")

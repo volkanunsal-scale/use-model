@@ -122,7 +122,11 @@ def choose_model(ids: list[str], query: Query) -> str:
         raise Error("no model on SMIG fits those words")
     families = sorted({family_of(m) for m in fits})
     if len(families) > 1:
-        raise Error(f"several models fit ({', '.join(families[:8])}); add a word")
+        parts = {f: set(f.split("-")) for f in families}
+        plain = [f for f in families if all(parts[f] <= other for other in parts.values())]
+        if not plain:
+            raise Error(f"several models fit ({', '.join(families[:8])}); add a word")
+        fits = [m for m in fits if family_of(m) == plain[0]]
     newest = max((model_key(m) for m in fits), key=version_order)
     return min((m for m in fits if model_key(m) == newest), key=route_rank)
 
