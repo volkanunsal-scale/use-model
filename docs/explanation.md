@@ -10,6 +10,10 @@ The save question exists because the words are a guess. Seeing the model ID befo
 
 Claude Code talks to the Anthropic messages API. When this was built, SMIG served that API only for IDs starting `anthropic/claude-`, and returned an error for the same models under `bedrock/`. pi talks to the chat completions API, which covers the rest of the list.
 
+## Why Codex only gets OpenAI models
+
+Codex talks to the OpenAI responses API. When this was built, SMIG answered it for OpenAI models, and returned an error for Claude, Gemini and Nemotron models.
+
 ## Why the tool sets the gateway itself
 
 The other common approach is a wrapper script per gateway that sets the variables and runs Claude Code. Such scripts grow personal dependencies and are hard to share. Setting the variables inside `use-model` means a new person needs only a key.

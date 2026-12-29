@@ -94,6 +94,16 @@ class LaunchTest(unittest.TestCase):
         self.assertEqual(env["AIDEV_SMIG_API_KEY"], "smig-key")
         self.assertNotIn("ANTHROPIC_AUTH_TOKEN", env)
 
+    def test_codex_on_smig_names_the_provider(self):
+        argv, env = self.plan({"harness": "codex", "gateway": "smig", "model": "openai/gpt-9-sol"}, ["exec", "hi"])
+        self.assertEqual(argv[:3], ["codex", "--model", "openai/gpt-9-sol"])
+        self.assertIn("model_provider=smig", argv)
+        self.assertTrue(any(a.startswith("model_providers.smig={") and 'wire_api="responses"' in a for a in argv))
+        self.assertEqual(argv[-2:], ["exec", "hi"])
+        self.assertEqual(env["AIDEV_SMIG_API_KEY"], "smig-key")
+        self.assertFalse(any("smig-key" in a for a in argv))
+        self.assertNotIn("ANTHROPIC_AUTH_TOKEN", env)
+
     def test_own_profile_leaves_the_environment_alone(self):
         def no_key():
             raise AssertionError("key read")
@@ -107,7 +117,7 @@ class LaunchTest(unittest.TestCase):
 class BuildTest(unittest.TestCase):
     IDS = [
         "anthropic/claude-opus-5-6", "anthropic/claude-sonnet-5-6", "anthropic/claude-sonnet-4-6",
-        "bedrock/nvidia.nemotron-super-3-120b",
+        "bedrock/nvidia.nemotron-super-3-120b", "openai/gpt-9-sol", "bedrock/global.openai.gpt-9-sol",
     ]
 
     def build(self, *words, default_harness=None):
@@ -130,9 +140,22 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(profile["model"], "smig-chat/bedrock/nvidia.nemotron-super-3-120b")
         self.assertEqual(name, "pi-nemotron-super-3-120b")
 
-    def test_codex_needs_a_written_profile(self):
+    def test_codex_takes_the_direct_openai_model(self):
+        name, profile = self.build("sol", "in", "codex")
+        self.assertEqual(name, "codex-gpt-9-sol")
+        self.assertEqual(profile["model"], "openai/gpt-9-sol")
+        self.assertEqual(profile["gateway"], "smig")
+
+    def test_default_codex_profile_picks_the_tool(self):
+        self.assertEqual(self.build("sol", default_harness="codex")[1]["harness"], "codex")
+
+    def test_codex_cannot_use_other_models(self):
+        with self.assertRaisesRegex(use_model.Error, "OpenAI"):
+            self.build("opus", "in", "codex")
+
+    def test_agy_needs_a_written_profile(self):
         with self.assertRaisesRegex(use_model.Error, "config"):
-            self.build("codex", "gpt")
+            self.build("agy", "sol")
 
 
 class ConfigTest(unittest.TestCase):

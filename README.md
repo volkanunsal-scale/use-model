@@ -4,7 +4,7 @@
 
 <h1 align="center">use-model</h1>
 
-<p align="center">Start Claude Code or pi on a SMIG model by naming it.</p>
+<p align="center">Start Claude Code, pi or Codex on a SMIG model by naming it.</p>
 
 <p align="center">
   <a href="https://github.com/volkanunsal-scale/use-model/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/volkanunsal-scale/use-model/actions/workflows/test.yml/badge.svg?branch=main"></a>
@@ -17,6 +17,7 @@
 ```sh
 use opus            # Claude Code on the newest Opus
 use sonnet in pi    # pi on the newest Sonnet
+use sol in codex    # Codex on the newest GPT Sol
 use                 # pick from your saved profiles
 ```
 

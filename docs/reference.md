@@ -60,8 +60,8 @@ A model is in the cheap tier when its ID has the part `flash`, `mini`, `lite`, `
 
 | Step | Rule |
 | --- | --- |
-| Tool | From the words, else the default profile's tool if it is `claude` or `pi`, else `claude` |
-| Models considered | From `https://smig.ml.scale.com/v1/models`. For `claude`, only IDs starting `anthropic/claude-` |
+| Tool | From the words, else the default profile's tool if it is `claude`, `pi` or `codex`, else `claude` |
+| Models considered | From `https://smig.ml.scale.com/v1/models`. For `claude`, only IDs starting `anthropic/claude-`. For `codex`, only IDs starting `openai/` |
 | Fit | Every word appears in the ID, and the tier matches |
 | Several families fit | The one whose name is contained in all the others, such as `gemini-flash` over `gemini-flash-lite`. Otherwise an error |
 | Version | The newest |
@@ -89,7 +89,7 @@ model = "anthropic/claude-opus-5-6"
 | `args` | list of strings | Extra arguments, placed before `TOOL_ARGS` |
 | `env` | table of strings | Extra environment variables, applied last |
 | `description` | string | Text that words can match |
-| `gateway` | string | `"smig"`, for `claude` and `pi` only |
+| `gateway` | string | `"smig"`, for `claude`, `pi` and `codex` |
 
 ## Environment variables
 
@@ -115,6 +115,8 @@ For `claude`:
 | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | Removed |
 
 For `pi`, it sets `AIDEV_SMIG_API_KEY`, adds `--provider smig-chat`, and adds the provider and model to `models.json` if they are missing. A new model entry gets a context window of 128000 and a maximum of 16000 output tokens.
+
+For `codex`, it sets `AIDEV_SMIG_API_KEY` and passes two `-c` settings: `model_provider=smig`, and a `smig` provider at `https://smig.ml.scale.com/v1` that uses the responses API. Your Codex config file is not changed.
 
 ## List keys
 

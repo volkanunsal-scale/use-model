@@ -6,6 +6,14 @@
 use sonnet in pi
 ```
 
+## Start an OpenAI model in Codex
+
+```sh
+use sol in codex
+```
+
+Codex shows a warning that it is "Running without the shared background server". This is expected, because `use` passes the SMIG settings as `-c` options.
+
 ## Pass arguments to the tool
 
 Put them after `--`:
@@ -39,9 +47,9 @@ use opus --default
 
 To do it from the list, run `use`, move to a profile and press `d`.
 
-## Write a profile for Codex or agy
+## Write your own profile
 
-Add it to `~/.config/use-model/config.toml`:
+Do this for agy, or for Codex without SMIG. Add it to `~/.config/use-model/config.toml`:
 
 ```toml
 [profiles.codex]

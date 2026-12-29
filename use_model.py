@@ -14,10 +14,12 @@ SMIG = "https://smig.ml.scale.com"
 KEY_VAR = "AIDEV_SMIG_API_KEY"
 PI_PROVIDER = "smig-chat"
 KEYCHAIN_ITEM = "sai-aidev-smig-api-key"
+CODEX_PROVIDER = f'model_providers.smig={{name="SMIG",base_url="{SMIG}/v1",env_key="{KEY_VAR}",wire_api="responses"}}'
 USAGE = """usage: use [WORDS...] [--default] [--yes] [-c CONFIG] [-- TOOL_ARGS...]
 
   use opus            start Claude on the newest Opus on SMIG
   use sonnet in pi    start pi on the newest Sonnet on SMIG
+  use sol in codex    start Codex on the newest GPT Sol on SMIG
   use                       pick from your saved profiles
 
   --default  also make the chosen profile the default
@@ -132,8 +134,8 @@ def choose_model(ids: list[str], query: Query) -> str:
 
 
 def build_profile(query: Query, ids: list[str], profiles: dict, default_harness: str | None) -> tuple[str, dict]:
-    harness = query.harness or (default_harness if default_harness in ("claude", "pi") else "claude")
-    if harness not in ("claude", "pi"):
+    harness = query.harness or (default_harness if default_harness in ("claude", "pi", "codex") else "claude")
+    if harness == "agy":
         raise Error(f"{harness} has no SMIG route; write a profile for it in the config")
     profile = {"harness": harness, "gateway": "smig"}
     if harness == "claude":
@@ -150,6 +152,12 @@ def build_profile(query: Query, ids: list[str], profiles: dict, default_harness:
             except Error:
                 pinned = model
             profile["env"][f"ANTHROPIC_DEFAULT_{alias}_MODEL"] = pinned
+    elif harness == "codex":
+        try:
+            model = choose_model([m for m in ids if m.startswith("openai/")], query)
+        except Error as error:
+            raise Error(f"{error}\ncodex only runs OpenAI models on SMIG; add `pi` or `claude` for others") from None
+        profile["model"] = model
     else:
         model = choose_model(ids, query)
         profile["model"] = f"{PI_PROVIDER}/{model}"
@@ -174,6 +182,8 @@ def launch_plan(profile: dict, environ: dict, read_key, extra: list[str]) -> tup
         env[KEY_VAR] = key
         if harness == "pi":
             argv += ["--provider", PI_PROVIDER]
+        elif harness == "codex":
+            argv += ["-c", "model_provider=smig", "-c", CODEX_PROVIDER]
         else:
             env.pop("ANTHROPIC_API_KEY", None)
             env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
@@ -232,7 +242,7 @@ def load(path: str) -> dict:
             and isinstance(profile.get("env", {}), dict)
             and all(isinstance(v, str) for v in profile.get("env", {}).values())
             and (profile.get("gateway") is None
-                 or profile["gateway"] == "smig" and profile["harness"] in ("claude", "pi"))
+                 or profile["gateway"] == "smig" and profile["harness"] in ("claude", "pi", "codex"))
         )
         if not valid:
             raise Error(f"{path}: profile {name!r} is invalid; see the README for the keys")
