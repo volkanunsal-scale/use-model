@@ -15,6 +15,14 @@ use opus -- --resume
 use opus -- -p "Summarize this repository"
 ```
 
+## Resume a session
+
+When Claude Code exits, it prints a `claude --resume` command. That command starts Claude Code without SMIG. Resume through `use` instead, with the same session ID:
+
+```sh
+use opus -- --resume <session-id>
+```
+
 ## Skip the save question
 
 Use `--yes`, which you need in a script or anywhere without a terminal:

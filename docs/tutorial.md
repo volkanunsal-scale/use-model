@@ -42,6 +42,8 @@ Save and launch? [y/N]
 
 Type `y` and press Enter. Claude Code starts.
 
+If you are signed in to claude.ai, Claude Code says that claude.ai connectors are disabled. That is expected, because this session uses your SMIG key.
+
 ## Step 4: Check that it answers
 
 At the Claude Code prompt, type:

@@ -63,7 +63,7 @@ A model is in the cheap tier when its ID has the part `flash`, `mini`, `lite`, `
 | Tool | From the words, else the default profile's tool if it is `claude` or `pi`, else `claude` |
 | Models considered | From `https://smig.ml.scale.com/v1/models`. For `claude`, only IDs starting `anthropic/claude-` |
 | Fit | Every word appears in the ID, and the tier matches |
-| Several families fit | Error |
+| Several families fit | The one whose name is contained in all the others, such as `gemini-flash` over `gemini-flash-lite`. Otherwise an error |
 | Version | The newest |
 | Route | `anthropic/`, then `bedrock/global.`, then `bedrock/us.`, then others, then `vertex` |
 | Name | The model name, prefixed with the tool, with `-2`, `-3` if taken |
