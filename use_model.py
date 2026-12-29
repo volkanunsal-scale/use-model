@@ -46,7 +46,7 @@ class Query:
 def parse_words(words: list[str]) -> Query:
     harness = tier = None
     terms = []
-    for word in " ".join(words).lower().split():
+    for word in re.sub(r"\bclaude[ -]code\b", "claude", " ".join(words).lower()).split():
         if word in FILLER:
             continue
         if word in HARNESSES or word == "antigravity":

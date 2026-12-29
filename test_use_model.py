@@ -32,6 +32,10 @@ class MatchTest(unittest.TestCase):
     def test_description_matches(self):
         self.assertEqual(self.match("night"), ["cx"])
 
+    def test_claude_code_names_the_tool(self):
+        for words in (["sonnet", "on", "smig", "in", "claude", "code"], ["sonnet", "Claude-Code"]):
+            self.assertEqual(self.match(*words), ["work"])
+
     def test_two_harnesses_refused(self):
         with self.assertRaises(use_model.Error):
             self.match("claude", "pi")

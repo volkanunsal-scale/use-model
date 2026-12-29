@@ -41,7 +41,7 @@ Case is ignored.
 
 | Word | Meaning |
 | --- | --- |
-| `claude`, `pi`, `codex`, `agy`, `antigravity` | The tool. `antigravity` means `agy` |
+| `claude`, `pi`, `codex`, `agy`, `antigravity` | The tool. `antigravity` means `agy`, and `claude code` means `claude` |
 | `cheap`, `fast`, `small` | Cheap tier |
 | `strong`, `best`, `big` | Strong tier |
 | `a`, `an`, `the`, `in`, `on`, `via`, `with`, `using`, `model`, `profile`, `harness`, `gateway`, `smig` | Ignored |
