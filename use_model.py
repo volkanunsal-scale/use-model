@@ -14,11 +14,11 @@ SMIG = "https://smig.ml.scale.com"
 KEY_VAR = "AIDEV_SMIG_API_KEY"
 PI_PROVIDER = "smig-chat"
 KEYCHAIN_ITEM = "sai-aidev-smig-api-key"
-USAGE = """usage: use-model [WORDS...] [--default] [--yes] [-c CONFIG] [-- TOOL_ARGS...]
+USAGE = """usage: use [WORDS...] [--default] [--yes] [-c CONFIG] [-- TOOL_ARGS...]
 
-  use-model opus            start Claude on the newest Opus on SMIG
-  use-model sonnet in pi    start pi on the newest Sonnet on SMIG
-  use-model                 pick from your saved profiles
+  use opus            start Claude on the newest Opus on SMIG
+  use sonnet in pi    start pi on the newest Sonnet on SMIG
+  use                       pick from your saved profiles
 
   --default  also make the chosen profile the default
   --yes      save a new profile without asking
@@ -389,7 +389,7 @@ def arguments(argv: list[str]) -> tuple[list[str], list[str], dict]:
 def create(words: list[str], cfg: dict, path: str, yes: bool) -> str | None:
     query = parse_words(words)
     if not (query.terms or query.tier):
-        raise Error("no saved profile matches; name a model, such as `use-model opus`")
+        raise Error("no saved profile matches; name a model, such as `use opus`")
     profiles = cfg.get("profiles", {})
     default = profiles.get(cfg.get("default"), {}).get("harness")
     name, profile = build_profile(query, fetch_models(smig_key()), profiles, default)
@@ -408,7 +408,7 @@ def select(words: list[str], cfg: dict, path: str, yes: bool) -> tuple[str | Non
     interactive = sys.stdin.isatty() and sys.stdout.isatty()
     if not words:
         if not (profiles and interactive):
-            raise Error("nothing to pick from; try `use-model opus`" if interactive else USAGE)
+            raise Error("nothing to pick from; try `use opus`" if interactive else USAGE)
         return pick(profiles, list(profiles), cfg.get("default"))
     if len(words) == 1 and words[0] in profiles:
         return "launch", words[0]

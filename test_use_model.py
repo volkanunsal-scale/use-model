@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -235,6 +236,38 @@ class CommandTest(unittest.TestCase):
 
     def test_unknown_flag(self):
         self.assertEqual(self.run_tool("--resume", "x"), 2)
+
+
+class MakefileTest(unittest.TestCase):
+    ROOT = os.path.dirname(os.path.abspath(__file__))
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.bin = folder.name
+
+    def make(self, target):
+        return subprocess.run(
+            ["make", "-s", "-C", self.ROOT, target, f"BIN={self.bin}"], capture_output=True, text=True)
+
+    def test_install_twice_then_uninstall(self):
+        self.assertEqual(self.make("install").returncode, 0)
+        self.assertEqual(self.make("install").returncode, 0)
+        for name in ("use", "use-model"):
+            help_text = subprocess.run([os.path.join(self.bin, name), "-h"], capture_output=True, text=True)
+            self.assertIn("use opus", help_text.stdout)
+        self.assertEqual(self.make("uninstall").returncode, 0)
+        self.assertEqual(os.listdir(self.bin), [])
+
+    def test_someone_elses_use_is_left_alone(self):
+        path = os.path.join(self.bin, "use")
+        with open(path, "w") as f:
+            f.write("mine")
+        self.assertNotEqual(self.make("install").returncode, 0)
+        self.make("uninstall")
+        with open(path) as f:
+            self.assertEqual(f.read(), "mine")
+        self.assertEqual(os.listdir(self.bin), ["use"])
 
 
 if __name__ == "__main__":
