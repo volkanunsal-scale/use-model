@@ -62,6 +62,16 @@ use -c ~/work/models.toml opus
 
 To make it permanent for a shell, set `USE_MODEL_CONFIG`.
 
+## Run the tests
+
+From the repository folder:
+
+```sh
+make test
+```
+
+The tests need no SMIG key and send nothing to SMIG.
+
 ## Fix "no SMIG key"
 
 Set `AIDEV_SMIG_API_KEY`, or store the key in the macOS Keychain:

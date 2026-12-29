@@ -18,6 +18,14 @@ use [WORDS...] [--default] [--yes] [-c CONFIG] [-- TOOL_ARGS...]
 | `-- TOOL_ARGS` | Passed to the tool unchanged |
 | `-h`, `--help` | Prints usage, when it is the first argument |
 
+## Make targets
+
+| Target | Effect |
+| --- | --- |
+| `make install` | Links `use` and `use-model` into `~/.local/bin`, or into `BIN=<folder>` |
+| `make uninstall` | Removes the links that point to this checkout |
+| `make test` | Runs the tests |
+
 ## Exit status
 
 | Status | Meaning |

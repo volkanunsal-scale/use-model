@@ -7,6 +7,7 @@
 <p align="center">Start Claude Code or pi on a SMIG model by naming it.</p>
 
 <p align="center">
+  <a href="https://github.com/volkanunsal-scale/use-model/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/volkanunsal-scale/use-model/actions/workflows/test.yml/badge.svg?branch=main"></a>
   <img alt="Python 3.11 or later" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="No third-party Python packages" src="https://img.shields.io/badge/dependencies-none-2ea44f">
   <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-lightgrey?logo=apple">
@@ -29,6 +30,10 @@ export AIDEV_SMIG_API_KEY=...   # your SMIG key
 ```
 
 `make install` puts `use` in `~/.local/bin`, with `use-model` as a second name. `make uninstall` removes both.
+
+## Development
+
+`make test` runs the tests. GitHub Actions runs them on every pull request and every push to `main`, on Linux with Python 3.11.
 
 ## Documentation
 
